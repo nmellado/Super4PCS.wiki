@@ -7,12 +7,4 @@ Here are presented:
  - hints for usage and parameter tuning
  - tests
 
-## Current Release
-
-## Road-map
-
-## Compilation
-
-## Usage
-
-## Tests
+Click on the right menu to get access ->
