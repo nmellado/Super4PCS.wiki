@@ -1,6 +1,6 @@
 Super4PCS is currently under active refactoring, in order to provide:
 * a generic API with limited dependencies: Eigen, and in some cases Healpix.
-* wrappers to use with major related libraries, e.g. (Point Cloud Library)[http://pointclouds.org/],
+* wrappers to use with major related libraries, e.g. [Point Cloud Library](http://pointclouds.org/),
 * a simple stand-alone application.
 
 Testing procedures are also being developed in order to ensure stable performances during the refactoring process.
