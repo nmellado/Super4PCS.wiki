@@ -20,7 +20,7 @@ The simplest solution is to use cmake, from the source directory:
 ```
 mkdir build
 cd build
-cmake-DCMAKE_BUILD_TYPE=Release -DANN_DIR=/your/path/to/ann_1.1.2/ ..
+cmake -DCMAKE_BUILD_TYPE=Release -DANN_DIR=/your/path/to/ann_1.1.2/ ..
 ```
 Note: For now Super4PCS has been tested on Linux plateforms (Ubuntu, Debian).
 
