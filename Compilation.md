@@ -8,6 +8,7 @@ Library and standalone application:
 * [LibANN](http://www.cs.umd.edu/~mount/ANN/)
 * [OpenCV](http://opencv.org/)
 * [CFITSIO](http://heasarc.gsfc.nasa.gov/fitsio/fitsio.html), a dependency of chealpix. Both ubuntu and debian provide a virtual package 'cfitsio-dev'.
+
 Tests:
 * [Boost-filesystem](http://www.boost.org/doc/libs/1_57_0/libs/filesystem/doc/index.htm), used to read dataset folders
 
