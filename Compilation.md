@@ -3,10 +3,13 @@ Super4PCS is currently supported only under Linux, and tested with Debian (Testi
 We use the CMake build system, to compile the standalone application and the unit-tests. An internet connection is required when compiling the tests to download datasets from the Internet (Standford repository). 
 
 ###Dependencies:
+Library and standalone application:
 * [Eigen](http://eigen.tuxfamily.org/)
 * [LibANN](http://www.cs.umd.edu/~mount/ANN/)
 * [OpenCV](http://opencv.org/)
 * [CFITSIO](http://heasarc.gsfc.nasa.gov/fitsio/fitsio.html), a dependency of chealpix. Both ubuntu and debian provide a virtual package 'cfitsio-dev'.
+Tests:
+* [Boost-filesystem](http://www.boost.org/doc/libs/1_57_0/libs/filesystem/doc/index.htm), used to read dataset folders
 
 Super4PCS also requires [Chealpix](http://healpix.jpl.nasa.gov/html/csubnode4.htm), but we included it in the source tree to ease the installation procedure.
 
@@ -16,7 +19,7 @@ The simplest solution is to use cmake, from the source directory:
 ```
 mkdir build
 cd build
-cmake -DANN_DIR=/your/path/to/ann_1.1.2/ ..
+cmake-DCMAKE_BUILD_TYPE=Release -DANN_DIR=/your/path/to/ann_1.1.2/ ..
 ```
 Note: For now Super4PCS has been tested on Linux plateforms (Ubuntu, Debian).
 
@@ -39,3 +42,6 @@ You can easily fix it by:
 cmake -DEIGEN3_INCLUDE_DIR=/your/path/to/eigen/ ..
 ```
 * Not recommended: modify one line in Eigen sources (Instructions [here](https://sourceforge.net/p/pagmo/mailman/message/30074799/)).
+
+####Debug mode and performances
+Note that we heavily use template mechanisms that requires to enable inlining in order to be efficient. Compiling in Debug mode without inlining may result in longer running time than expected.
