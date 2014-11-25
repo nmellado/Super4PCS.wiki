@@ -5,7 +5,7 @@ We use the CMake build system, to compile the standalone application and the uni
 ###Dependencies:
 Library and standalone application:
 * [Eigen](http://eigen.tuxfamily.org/)
-* [LibANN](http://www.cs.umd.edu/~mount/ANN/)
+* [LibANN-1.1.2](http://www.cs.umd.edu/~mount/ANN/) (currently working on removing this dependency)
 * [OpenCV](http://opencv.org/)
 * [CFITSIO](http://heasarc.gsfc.nasa.gov/fitsio/fitsio.html), a dependency of chealpix. Both ubuntu and debian provide a virtual package 'cfitsio-dev'.
 
