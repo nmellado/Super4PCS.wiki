@@ -1,4 +1,5 @@
-Super4PCS is now supported for both Linux and Windows platforms. 
+Super4PCS is now supported for both Linux and Windows platforms (thanks to [Yonatan Sade](http://github.com/Yonatan-Sade), who helped a lot on this topic). 
+
 The two platforms are however requiring different compilation systems, and the compilation instructions differ.
 
 
@@ -7,6 +8,7 @@ The two platforms are however requiring different compilation systems, and the c
 
 ## Windows Builds
 Super4PCS requires c++11 features, and requires at least Microsoft Visual Studio 2015.
+
 
 ###Dependencies
 The library and the standalone application require:
@@ -18,7 +20,7 @@ Other dependencies (Chealpix, cfitsio and ann) are included in the solution.
 
 ###Compiling
 Open Super4PCS.sln, and compile the solution (default mode is Debug).
-The output directory is defined as $(SolutionDir)\$(Platform)\$(Configuration)\
+The output directory is defined as `$(SolutionDir)\$(Platform)\$(Configuration)\`
 
 ###Warning
 Windows builds have been less tested than Linux builds.
