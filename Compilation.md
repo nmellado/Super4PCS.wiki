@@ -1,8 +1,36 @@
-Super4PCS is currently supported only under Linux, and tested with Debian (Testing) and Ubuntu. 
+Super4PCS is now supported for both Linux and Windows platforms. 
+The two platforms are however requiring different compilation systems, and the compilation instructions differ.
 
+
+***
+
+
+## Windows Builds
+Super4PCS requires c++11 features, and requires at least Microsoft Visual Studio 2015.
+
+###Dependencies
+The library and the standalone application require:
+* [Eigen](http://eigen.tuxfamily.org/)
+* [OpenCV](http://opencv.org/): tested with opencv_world310.
+Include (Eigen, OpenCV) and lib (OpenCV) directories must be properly configured in Visual Studio to run the provided solution (see how-to [here](https://social.msdn.microsoft.com/Forums/vstudio/en-US/a494abb8-3561-4ebe-9eb0-6f644a679862/visual-studio-2010-professional-how-to-add-include-directory-for-all-projects?forum=vcgeneral#7b5ab5f2-f793-4b0e-a18a-679948d12bdd)).
+
+Other dependencies (Chealpix, cfitsio and ann) are included in the solution.
+
+###Compiling
+Open Super4PCS.sln, and compile the solution (default mode is Debug).
+The output directory is defined as $(SolutionDir)\$(Platform)\$(Configuration)\
+
+###Warning
+Windows builds have been less tested than Linux builds.
+Your feedback is welcome.
+
+
+***
+
+## Linux Builds
 We use the CMake build system, to compile the standalone application and the unit-tests. An internet connection is required when compiling the tests to download datasets from the Internet (Standford repository). 
 
-###Dependencies:
+###Dependencies
 Library and standalone application:
 * [Eigen](http://eigen.tuxfamily.org/)
 * [LibANN-1.1.2](http://www.cs.umd.edu/~mount/ANN/) (currently working on removing this dependency)
@@ -27,7 +55,12 @@ Note: For now Super4PCS has been tested on Linux plateforms (Ubuntu, Debian).
 Chealpix sources are now part of the Super4PCS repository and are compiled automatically.
 However, ANN doesn't come with a cmake package, so you need to set its path by hand (this will be fixed later).
 
-####Compilation error
+
+***
+
+
+
+##Compilation errors
 You may encounter compilation issues when compiling with old versions of Eigen and C++11:
 ```
 /somePath/eigen3/Eigen/src/Core/util/Macros.h:252:35: error: unable to find string literal operator ‘operator""X’
@@ -44,5 +77,9 @@ cmake -DEIGEN3_INCLUDE_DIR=/your/path/to/eigen/ ..
 ```
 * Not recommended: modify one line in Eigen sources (Instructions [here](https://sourceforge.net/p/pagmo/mailman/message/30074799/)).
 
-####Debug mode and performances
+
+***
+
+
+##Debug mode and performances
 Note that we heavily use template mechanisms that requires to enable inlining in order to be efficient. Compiling in Debug mode without inlining may result in longer running time than expected.
