@@ -61,7 +61,25 @@ Note that Super4PCS is a global registration algorithm, which finds a good _appr
 Increasing the number of samples in order to get a fine registration is not optimal: it is usually faster to use less samples, and refine the transformation using a local algorithm, like the [ICP](http://pointclouds.org/documentation/tutorials/iterative_closest_point.php), or its variant [SparseICP](https://github.com/OpenGP/sparseicp).
 
 ### Registration accuracy (-d)
-To be completed soon
+This parameter controls the registration accuracy (delta in the paper) : setting a small value means that the two clouds needs to be very close to be considered as well aligned.
+
+A simple way to understand its impact is to consider the computation of the Largest Common Pointset (LCP), the metric used to verify how much the clouds are aligned.
+For each transformation matrix produced by Super4PCS, we compute the LCP measure by considering a shell around the reference cloud, and count the % of points of the target cloud lying in the shell. The thickness of the shell is defined by the parameter delta.
+
+The LCP values are given in the standard output:
+
+    	./run-example.sh 
+    	Use Super4PCS
+    	create tree
+    	create tree ... DONE (5281 points)
+    	Work with 414 points
+    	norm_max_dist: 0.010000
+    	Initial LCP: 0.004831
+    	Score: 0.748792 
+with 0.4% points lying in the shell at the beginning of the process, and 74.8% at the end.
+
+Using too wide values will slow down the algorithm by increasing the size of the congruent set, while using to small values prevents to find a solution. 
+This parameter impacts other steps of the algorithm, see the paper for more details.
 
 ## Dealing with difficult cases
 To be completed soon
