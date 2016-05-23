@@ -1,5 +1,24 @@
-###V0.1-alpha
+###V0.2.x-alpha
+Pre-release including improved compilation system, supporting both windows and linux platforms.
+Binaries are available for x64 Windows platforms (tested with windows 7 and 10, requires Microsoft Visual C++ Redistributable for Visual Studio 2015).
 
+Major changes:
+ * Fix segfault reported in issue #11 
+ * fix IO bug #9 
+ * add windows support #4. As a side effect, dependencies are now packaged with the library.
+ * improved Cmake configuration: c++11 flags check, add option to set/unset timing recording
+
+Compatibility:
+ * add compatibility with OpenCV3.0 and greater
+ * fix compilation errors with gcc 4.9.1
+
+Minor and devel changes :
+ * exploration is now stopped when LCP = 1
+ * fix several minor bugs, causing instabilities and reduced performances 
+ * use functors in several place, to improve code reusability and prepare next milestones
+ * removed several compilation warnings
+
+###V0.1-alpha
 Alpha version of the Super4PCS first release, introducing:
 
 * compilation environment using CMake.
