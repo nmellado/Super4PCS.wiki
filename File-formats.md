@@ -9,7 +9,7 @@ The [PoLYgon file format](http://en.wikipedia.org/wiki/PLY_%28file_format%29) (.
 
 A limited set of property list is supported. Using other formats will **not** trigger any error, but will prevent the algorithm to find a solution.
 
-The supported property lists are:
+The supported property lists are (any other property type will cause the program to run on wrong data!):
 ####Position only
     property float x
     property float y
