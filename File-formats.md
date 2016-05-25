@@ -1,9 +1,14 @@
 The Super4PCS library provides its own IO module, to load and save 3D point clouds and meshes. Two formats are now supported:
-* PLY: for point-clouds only,
-* OBJ: for meshes.
+* Point-clouds: PTX, PLY,
+* Meshes: OBJ.
 
 Several improvements are planned, to support more file formats and header types (see [milestone](https://github.com/nmellado/Super4PCS/milestones/IO%20Improvements)). 
 
+### PTX (added at [84d079e](http://github.com/nmellado/Super4PCS/commit/84d079e8ec0b2c79c82e167164d103ffb6e40f18))
+[Cyclone pointcloud export](http://w3.leica-geosystems.com/kb/?guid=5532D590-114C-43CD-A55F-FE79E5937CB2) format, available only to **load** range maps as point-clouds.
+
+Currently, the scanner position and the cloud transformations are ignored, and only the first range map is considered.
+ 
 ### PLY
 The [PoLYgon file format](http://en.wikipedia.org/wiki/PLY_%28file_format%29) (.ply) is used to load/save **point-clouds** exclusively. Both ASCII and Binary encoding are supported, but ASCII encoding is in general preferred.
 
