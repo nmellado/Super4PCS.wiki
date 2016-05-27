@@ -1,5 +1,6 @@
 The Super4PCS library provides its own IO module, to load and save 3D point clouds, meshes and export computed matrices. 
 
+### Supported file formats
 |                       |   Input    |  Output   |
 |:---------------------:|:----------:|:---------:|
 | Point-cloud           | ply, ptx   |  ply      |
