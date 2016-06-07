@@ -14,10 +14,13 @@ Super4PCS requires c++11 features, and requires at least Microsoft Visual Studio
 The library and the standalone application require:
 * [Eigen](http://eigen.tuxfamily.org/)
 * [OpenCV](http://opencv.org/): you need to download the binaries from the [OpenCV website](http://opencv.org/downloads.html) (tested with opencv_world310).
-
-Include (Eigen, OpenCV) and lib (OpenCV) directories must be properly configured in Visual Studio to run the provided solution (see how-to [here](https://social.msdn.microsoft.com/Forums/vstudio/en-US/a494abb8-3561-4ebe-9eb0-6f644a679862/visual-studio-2010-professional-how-to-add-include-directory-for-all-projects?forum=vcgeneral#7b5ab5f2-f793-4b0e-a18a-679948d12bdd)).
-
 Other dependencies (Chealpix, cfitsio and ann) are included in the solution.
+
+Include (Eigen, OpenCV) and lib (OpenCV) directories must be properly configured in Visual Studio to run the provided solution (see how-to [here](https://social.msdn.microsoft.com/Forums/vstudio/en-US/a494abb8-3561-4ebe-9eb0-6f644a679862/visual-studio-2010-professional-how-to-add-include-directory-for-all-projects?forum=vcgeneral#7b5ab5f2-f793-4b0e-a18a-679948d12bdd)):
+* Include directories: `path-to-eigen\`, `path-to-opencv\build\include`,
+* Library directories: `path-to-opencv\build\x64\vc14\lib`.
+
+![](https://raw.githubusercontent.com/nmellado/Super4PCS/gh-pages/images/VStudio-globalFolders.png)
 
 ###Compiling
 Open Super4PCS.sln, and compile the solution (default mode is Debug).
