@@ -1,7 +1,6 @@
-Super4PCS is now supported for both Linux and Windows platforms (thanks to [Yonatan Sade](http://github.com/Yonatan-Sade), who helped a lot on this topic). 
+Super4PCS is now supported for Linux, MacOSX and Windows platforms (thanks to [Yonatan Sade](http://github.com/Yonatan-Sade) for Windows support, and [Xin Kang](https://github.com/xinkang) for experiments on MacOSX). 
 
-The two platforms are however requiring different compilation systems, and the compilation instructions differ.
-
+Linux and MacOSX compilation is done with CMake.
 
 ***
 
@@ -26,20 +25,17 @@ Include (Eigen, OpenCV) and lib (OpenCV) directories must be properly configured
 Open Super4PCS.sln, and compile the solution (default mode is Debug).
 The output directory is defined as `$(SolutionDir)\$(Platform)\$(Configuration)\`
 
-###Warning
-Windows builds have been less tested than Linux builds.
-Your feedback is welcome.
-
 
 ***
 
 ## Linux Builds
 We use the CMake build system, to compile the standalone application and the unit-tests. An internet connection is required when compiling the tests to download datasets from the Internet (Standford repository). 
 
+
 ###Dependencies
 Library and standalone application:
 * [Eigen](http://eigen.tuxfamily.org/)
-* [LibANN-1.1.2](http://www.cs.umd.edu/~mount/ANN/) (currently working on removing this dependency)
+* [LibANN-1.1.2](http://www.cs.umd.edu/~mount/ANN/)
 * [OpenCV](http://opencv.org/)
 * [CFITSIO](http://heasarc.gsfc.nasa.gov/fitsio/fitsio.html), a dependency of chealpix. Both ubuntu and debian provide a virtual package 'cfitsio-dev' or 'libcfitsio-dev'.
 
@@ -50,7 +46,7 @@ Super4PCS also requires [Chealpix](http://healpix.jpl.nasa.gov/html/csubnode4.ht
 
 
 ###Compiling
-The simplest solution is to use cmake, from the source directory:
+From the source directory:
 ```
 mkdir build
 cd build
@@ -60,6 +56,22 @@ Note: For now Super4PCS has been tested on Linux plateforms (Ubuntu, Debian).
 
 Chealpix sources are now part of the Super4PCS repository and are compiled automatically.
 However, ANN doesn't come with a cmake package, so you need to set its path by hand (this will be fixed later).
+
+***
+
+## MacOS Builds
+Tested with Sierra (10.12.1) by [xinkang](https://github.com/xinkang). See issue #23 for details.
+
+We use the CMake build system as for Linux builds.
+
+###Dependencies
+* [Eigen](http://eigen.tuxfamily.org/)
+* [LibANN-1.1.2](http://www.cs.umd.edu/~mount/ANN/)
+* [OpenCV](http://opencv.org/)
+* [CFITSIO](http://heasarc.gsfc.nasa.gov/fitsio/fitsio.html), a dependency of chealpix. Tested with version 3.390, installed with Homebrew.
+
+###Compiling
+Follow Linux platform instructions.
 
 
 ***
