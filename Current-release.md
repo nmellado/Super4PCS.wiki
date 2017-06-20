@@ -1,4 +1,18 @@
-###V0.2.x-alpha
+### V1.0.x-alpha
+Pre-release introducing the new version of the Super4PCS library.
+No much changes on the API, but many changes on the code internal structure, tests, etc.
+
+Major changes:
+ * Dependencies:
+   * remove ANN dependency,
+   * remove dependency to Chealpix. Can be controlled by the option `SUPER4PCS_USE_CHEALPIX`. This options will be available for some time for experiment purposes. During this time, Chealpix and Cfitsio files will still be shipped with Super4PCS source code.
+   * OpenCV is required only to load meshes textures. This dependency can be removed by switching option `IO_USE_OPENCV` to `FALSE`,
+ * remove duplicate code between 4PCS and Super4PCS,
+ * clean code structure,
+ * demo dataset + run script added.
+ * CMake project can now be opened directly with Visual Studio 2017.
+
+### V0.2.x-alpha
 Pre-release including improved compilation system, supporting both windows and linux platforms.
 Binaries are available for x64 Windows platforms (tested with windows 7 and 10, requires Microsoft Visual C++ Redistributable for Visual Studio 2015).
 
@@ -18,7 +32,7 @@ Minor and devel changes :
  * use functors in several place, to improve code reusability and prepare next milestones
  * removed several compilation warnings
 
-###V0.1-alpha
+### V0.1-alpha
 Alpha version of the Super4PCS first release, introducing:
 
 * compilation environment using CMake.
