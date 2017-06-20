@@ -1,30 +1,36 @@
-Super4PCS is now supported for Linux, MacOSX and Windows platforms (thanks to [Yonatan Sade](http://github.com/Yonatan-Sade) for Windows support, and [Xin Kang](https://github.com/xinkang) for experiments on MacOSX). 
-
-Linux and MacOSX compilation is done with CMake.
+Super4PCS is now supported for Linux and Windows platforms using the CMake build chain. 
+MACOSX support is currently buggy.
 
 ***
 
 
 ## Windows Builds
-Super4PCS requires c++11 features, and requires at least Microsoft Visual Studio 2015.
+Super4PCS requires c++11 features and CMake support. We recommend to use Microsoft Visual Studio 2017 with [CMake plugin](https://blogs.msdn.microsoft.com/vcblog/2016/10/05/cmake-support-in-visual-studio/).
 
 
-###Dependencies
-The library and the standalone application require:
+### Dependencies
+The libraries and the standalone application require:
 * [Eigen](http://eigen.tuxfamily.org/)
-* [OpenCV](http://opencv.org/): you need to download the binaries from the [OpenCV website](http://opencv.org/downloads.html) (tested with opencv_world310).
-Other dependencies (Chealpix, cfitsio and ann) are included in the solution.
 
-Include (Eigen, OpenCV) and lib (OpenCV) directories must be properly configured in Visual Studio to run the provided solution (see how-to [here](https://social.msdn.microsoft.com/Forums/vstudio/en-US/a494abb8-3561-4ebe-9eb0-6f644a679862/visual-studio-2010-professional-how-to-add-include-directory-for-all-projects?forum=vcgeneral#7b5ab5f2-f793-4b0e-a18a-679948d12bdd)):
+In order to load textures for 3d meshes, the IO module needs:
+* [OpenCV](http://opencv.org/): you need to download the binaries from the [OpenCV website](http://opencv.org/downloads.html) (tested with opencv_world310).
+
+Tests:
+* [Boost-filesystem](http://www.boost.org/doc/libs/1_57_0/libs/filesystem/doc/index.htm), used to read dataset folders
+
+
+The dependency directories must be properly configured in Visual Studio to run the provided CMake project.
+They can be set either when calling [CMake](https://blogs.msdn.microsoft.com/vcblog/2016/10/05/cmake-support-in-visual-studio/#configure-cmake) or globally by configuring Visual Studio (see how-to [here](https://social.msdn.microsoft.com/Forums/vstudio/en-US/a494abb8-3561-4ebe-9eb0-6f644a679862/visual-studio-2010-professional-how-to-add-include-directory-for-all-projects?forum=vcgeneral#7b5ab5f2-f793-4b0e-a18a-679948d12bdd)):
 * Include directories: `path-to-eigen\`, `path-to-opencv\build\include`,
 * Library directories: `path-to-opencv\build\x64\vc14\lib`.
 
 ![](https://raw.githubusercontent.com/nmellado/Super4PCS/gh-pages/images/VStudio-globalFolders.png)
 
-###Compiling
-Open Super4PCS.sln, and compile the solution (default mode is Debug).
-The output directory is defined as `$(SolutionDir)\$(Platform)\$(Configuration)\`
+### Compile and Run
 
+Once you installed the CMake plugin, open the Super4PCS directory.
+The CMakeList.txt script should be recognized automatically.
+Set the build output to `Super4pcs.exe` and build to solution.
 
 ***
 
@@ -35,9 +41,7 @@ We use the CMake build system, to compile the standalone application and the uni
 ###Dependencies
 Library and standalone application:
 * [Eigen](http://eigen.tuxfamily.org/)
-* [LibANN-1.1.2](http://www.cs.umd.edu/~mount/ANN/)
 * [OpenCV](http://opencv.org/)
-* [CFITSIO](http://heasarc.gsfc.nasa.gov/fitsio/fitsio.html), a dependency of chealpix. Both ubuntu and debian provide a virtual package 'cfitsio-dev' or 'libcfitsio-dev'.
 
 Tests:
 * [Boost-filesystem](http://www.boost.org/doc/libs/1_57_0/libs/filesystem/doc/index.htm), used to read dataset folders
