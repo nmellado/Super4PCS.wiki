@@ -1,7 +1,7 @@
 Welcome to the Super4PCS wiki!
 
 Here are presented:
- - [Getting started](Getting started)
+ - [Getting Started](Getting-started)
  - [Changelog and status of the current release](Current-release)
  - [Road-map](Road-map)
  - [Compilation instructions and supported platform(s...)](Compilation)
