@@ -1,5 +1,0 @@
-In this page review the first steps to be performed to get a working demo of Super4PCS.
-
-* Compile the source code, or download the latest [release](https://github.com/nmellado/Super4PCS/releases) to obtain the Super4PCS binary.
-* Super4PCS is now shipped with a demo dataset, including 3D models from the original paper. This dataset can be downloaded from source by calling `cmake dl-datasets`, or directly at https://www.irit.fr/~Nicolas.Mellado/dl/datasets/point-clouds/Super4PCS-dataset-demo1.zip (MD5: 68796d9b4efa7edee3ed6f55b92cf7ad). To run the demo, call the run script, which will register the 3D models (point clouds, meshes, etc). Note that this demo does not include local registration, ICP must be ran in post-process to obtain fine alignment.
-* Check out the [usage](Usage) page for more details on the Super4PCS parameters.
