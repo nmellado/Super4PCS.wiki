@@ -1,10 +1,10 @@
 Welcome to the Super4PCS wiki!
 
 Here are presented:
+ - [Getting started](Getting started)
  - [Changelog and status of the current release](Current-release)
  - [Road-map](Road-map)
  - [Compilation instructions and supported platform(s...)](Compilation)
- - [First run and demos](Starting)
  - [tests](Tests)
  - [Supported file formats](File-formats)
  - [Hints for usage and parameter tuning](Usage)
