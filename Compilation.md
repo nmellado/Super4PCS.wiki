@@ -1,8 +1,14 @@
-Super4PCS is now supported for Linux, MacOS and Windows platforms using the CMake build chain. 
-In this file we first review the general compilation process, and then describe platform-specific aspects.
+Super4PCS is now supported for Linux, MacOS and Windows platforms, with continuous testing. 
+This file reviews the following aspects:
+* how to compile and install the library, tests and applications: [here](#library)
+* how to use the library in your own software: [here](#usage) - requires Super4PCS v1.1.2
+* a note about compilation mode and performances: [here](#perfs)
 
+**Note:** Super4PCS relies heavily on CMake for its compilation and use (minimum version: v2.8.12).
+
+## <a name="library"></a> Compiling the library, application and tests
 For people in a hurry:
-```
+```bash
 git clone ...
 mkdir build
 cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=./install
@@ -10,8 +16,6 @@ make install
 cd install/scripts/
 ./run-example.sh
 ```
-
-## Compilation with CMAKE
 
 ### Dependencies
 Super4PCS takes care of its own dependencies, and downloads them when required. As a result, **you may need an internet connection for the first compilation**.
@@ -51,15 +55,16 @@ installation-directory/
   - assets     -> contains the demo hippo files, and the downloaded datasets if any
   - bin        -> contains the main Super4PCS application
   - include    -> header files of the Super4PCS library
-  - lib        -> contains the libs super4pcs_algo and super4pcs_io, and chealpix if compiled
+  - lib        -> library binaries: super4pcs_algo and super4pcs_io, and chealpix if compiled
+  - lib/cmake  -> cmake package files
   - scripts    -> demo scripts allowing to register the hippo meshes
 ```
 
 ***
 
-## Linux and MacOS Builds
+### Linux and MacOS Builds
 Nothing specific here, just call:
-```
+```bash
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
@@ -68,7 +73,7 @@ make install
 
 ***
 
-## Windows Builds
+### Windows Builds
 Super4PCS requires c++11 features and CMake support. We recommend to use Microsoft Visual Studio 2017 with [CMake plugin](https://blogs.msdn.microsoft.com/vcblog/2016/10/05/cmake-support-in-visual-studio/). CMake standalone is also supported (and used for Continuous Integration on AppVeyor).
 
 By default, the project can be opened and compiled straight away with no parameter setting.
@@ -82,5 +87,28 @@ They can be set either when calling [CMake](https://blogs.msdn.microsoft.com/vcb
 
 ***
 
-## Debug mode and performances
+## <a name="usage"></a> Use Super4PCS library in your own application
+**Since release v.1.1.2**, Super4PCS provides a CMake package, generated during the installation process.
+To use it in your own application, add the following lines to your project file:
+```cmake
+find_package(Super4PCS REQUIRED)
+include_directories(${Super4PCS_INCLUDE_DIR})
+link_directories(${Super4PCS_LIB_DIR})
+
+add_executable(foo foo.cc)
+target_link_libraries(foo ${Super4PCS_LIBRARIES})
+
+# we also need eigen
+find_package( Eigen3 REQUIRED )
+include_directories( ${EIGEN3_INCLUDE_DIR} )
+```
+
+In addition, CMake must be ran so that `CMAKE_PREFIX_PATH` contains `Super4PCS_install_dir/lib/cmake` when compiling foo.
+
+Super4PCS files will be located in the `super4pcs` folder. For instance, to use the Super4PCS algorithm:
+```c++
+#include <super4pcs/algorithms/super4pcs.h>
+```
+
+## <a name="perfs"></a> Debug mode and performances
 Note that we heavily use template mechanisms that requires to enable inlining in order to be efficient. Compiling in Debug mode without inlining may result in longer running time than expected.
