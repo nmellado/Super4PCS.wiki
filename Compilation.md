@@ -27,11 +27,12 @@ In order to load textures for 3d meshes, the IO module needs:
 * [OpenCV](http://opencv.org/): binaries can be downloaded from the [OpenCV website](http://opencv.org/downloads.html). Texture loading is disabled if OpenCV is not available. Point-clouds with colors are not affected.
 
 Tests:
-* [Boost-filesystem](http://www.boost.org/doc/libs/1_57_0/libs/filesystem/doc/index.htm), used to read dataset folders. Tests can be disabled by calling CMAKE with `-DSUPER4PCS_BUILD_TEST=FALSE`.
+* [Boost-filesystem](http://www.boost.org/doc/libs/1_57_0/libs/filesystem/doc/index.htm), used to read dataset folders. Tests can be disabled by calling CMAKE with `-DSUPER4PCS_BUILD_TEST=FALSE`. Required Boost version: 1.57 or more.
 
 ### CMake Options
 Our CMake scripts can be configured using the following options:
 * `OPTION (SUPER4PCS_COMPILE_TESTS "Enable testing" TRUE)`
+* `OPTION (SUPER4PCS_COMPILE_DEMOS "Compile demo applications (including the Super4PCS standalone)" TRUE)`
 * `OPTION (IO_USE_OPENCV "Use OpenCV for texture loading" TRUE)`
 * `OPTION (ENABLE_TIMING "Enable computation time recording" FALSE)`
 * `OPTION (SUPER4PCS_USE_CHEALPIX "Use Chealpix for orientation filtering (deprecated)" FALSE)` We recommend to keep this option to `FALSE`. 
@@ -91,19 +92,24 @@ They can be set either when calling [CMake](https://blogs.msdn.microsoft.com/vcb
 **Since release v.1.1.2**, Super4PCS provides a CMake package, generated during the installation process.
 To use it in your own application, add the following lines to your project file:
 ```cmake
+project(Super4PCS-externalAppTest)
+cmake_minimum_required(VERSION 3.3)
+
+set (CMAKE_CXX_STANDARD 11)
+
 find_package(Super4PCS REQUIRED)
 include_directories(${Super4PCS_INCLUDE_DIR})
 link_directories(${Super4PCS_LIB_DIR})
 
-add_executable(foo foo.cc)
-target_link_libraries(foo ${Super4PCS_LIBRARIES})
+add_executable(${PROJECT_NAME} main.cpp)
+target_link_libraries(${PROJECT_NAME} ${Super4PCS_LIBRARIES})
 
 # we also need eigen
 find_package( Eigen3 REQUIRED )
 include_directories( ${EIGEN3_INCLUDE_DIR} )
 ```
 
-In addition, CMake must be ran so that `CMAKE_PREFIX_PATH` contains `Super4PCS_install_dir/lib/cmake` when compiling foo.
+In addition, CMake must be ran so that `CMAKE_PREFIX_PATH` contains `Super4PCS_install_dir/lib/cmake` when compiling `Super4PCS-externalAppTest`.
 
 Super4PCS files will be located in the `super4pcs` folder. For instance, to use the Super4PCS algorithm:
 ```c++
