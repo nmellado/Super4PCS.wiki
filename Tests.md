@@ -1,4 +1,13 @@
-Tests are currently under active development (see [CDash](http://my.cdash.org/index.php?project=Super4PCS)). More tests will be added soon.
+Tests are currently under active development. We use the following tools in this project:
+* Travis: continuous integration for linux and MacOS
+* AppVeyor: continuous integration for windows
+* [CDash](http://my.cdash.org/index.php?project=Super4PCS): reporting
+
+Continuous Integration status:
+
+| Linux/MacOS | Windows  |
+|-------------|----------|
+| [![Build Status](https://api.travis-ci.org/nmellado/Super4PCS.svg?branch=master)](https://travis-ci.org/nmellado/Super4PCS) | [![Build Status](https://ci.appveyor.com/api/projects/status/reg4cmhn309w1s8k/branch/master?svg=true)](https://ci.appveyor.com/project/nmellado/super4pcs) |
 
 To simply run the tests on your computer, call `make buildtest && make test` from your `build` folder.
 To submit the result of the tests from your computer, and run `ctest -D Experimental`. 
