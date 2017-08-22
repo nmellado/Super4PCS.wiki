@@ -1,9 +1,21 @@
-Super4PCS is now supported for Linux and Windows platforms using the CMake build chain. 
+Super4PCS is now supported for Linux, MacOS and Windows platforms using the CMake build chain. 
 In this file we first review the general compilation process, and then describe platform-specific aspects.
+
+For people in a hurry:
+```
+git clone ...
+mkdir build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=./install
+make install
+cd install/scripts/
+./run-example.sh
+```
 
 ## Compilation with CMAKE
 
 ### Dependencies
+Super4PCS takes care of its own dependencies, and downloads them when required. As a result, **you may need an internet connection for the first compilation**.
+
 The libraries and the standalone application require:
 * [Eigen](http://eigen.tuxfamily.org/). The library is automagically downloaded and configured by the cmake process. If you need to force using Eigen from a specific path, call CMAKE with `-DEIGEN3_INCLUDE_DIR=/path/to/eigen`.
 
@@ -38,6 +50,7 @@ After compilation and installation, you should obtain the following structure:
 installation-directory/
   - assets     -> contains the demo hippo files, and the downloaded datasets if any
   - bin        -> contains the main Super4PCS application
+  - include    -> header files of the Super4PCS library
   - lib        -> contains the libs super4pcs_algo and super4pcs_io, and chealpix if compiled
   - scripts    -> demo scripts allowing to register the hippo meshes
 ```
