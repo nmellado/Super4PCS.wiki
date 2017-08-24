@@ -2,7 +2,7 @@
 This release introduces new code structure allowing use as an actual library.
 
  - Build system
-   - Add install target in cmake.
+   - Super4PCS now generates a CMake package, so you just need to call `find_package(Super4PCS)` to work with the library.
    - Save binaries compiled by AppVeyor integration system as Artifacts.
  - Demos, scripts and assets
    - assets are now added to the install folder, including downloaded datasets.
@@ -12,6 +12,7 @@ This release introduces new code structure allowing use as an actual library.
  - Devel
    - Update include directive relatively to super4pcs root dir. (including fix by @xinkang when enabling timings).
    - Add silent mode in matcher to avoid unwanted logging on standard output. This is implemented by adding a visitor in the matcher main loop, and set it as a logger in the Super4pcs main app.
+   - Change directories structure with separated library, tests and demos folders.
 
 
 ### V1.0.x-alpha
