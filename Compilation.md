@@ -1,7 +1,7 @@
 Super4PCS is now supported for Linux, MacOS and Windows platforms, with continuous testing. 
 This file reviews the following aspects:
 * how to compile and install the library, tests and applications: [here](#library)
-* how to use the library in your own software: [here](#usage) - requires Super4PCS v1.1.2
+* how to use the library in your own software: [here](#usage) - from Super4PCS v1.1.2
 * a note about compilation mode and performances: [here](#perfs)
 
 **Note:** Super4PCS relies heavily on CMake for its compilation and use (minimum version: v2.8.12).
@@ -115,6 +115,7 @@ Super4PCS files will be located in the `super4pcs` folder. For instance, to use 
 ```c++
 #include <super4pcs/algorithms/super4pcs.h>
 ```
+This functionality is tested by our continuous integration system. Checkout the [externalAppTest](https://github.com/nmellado/Super4PCS/tree/master/tests/externalAppTest) for a working example.
 
 ## <a name="perfs"></a> Debug mode and performances
 Note that we heavily use template mechanisms that requires to enable inlining in order to be efficient. Compiling in Debug mode without inlining may result in longer running time than expected.
