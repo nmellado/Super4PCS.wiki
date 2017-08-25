@@ -4,7 +4,7 @@ This file reviews the following aspects:
 * how to use the library in your own software: [here](#usage) - from Super4PCS v1.1.2
 * a note about compilation mode and performances: [here](#perfs)
 
-**Note:** Super4PCS relies heavily on CMake for its compilation and use (minimum version: v2.8.12).
+**Note:** Super4PCS relies heavily on CMake for its compilation and use (minimum version: v3.3).
 
 ## <a name="library"></a> Compiling the library, application and tests
 For people in a hurry:
