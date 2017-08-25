@@ -1,7 +1,7 @@
 Super4PCS is now supported for Linux, MacOS and Windows platforms, with continuous testing. 
 This file reviews the following aspects:
 * how to compile and install the library, tests and applications: [here](#library)
-* how to use the library in your own software: [here](#usage) - from Super4PCS v1.1.2
+* how to use the library in your own software: [here](#usage)
 * a note about compilation mode and performances: [here](#perfs)
 
 **Note:** Super4PCS relies heavily on CMake for its compilation and use (minimum version: v3.3).
@@ -89,7 +89,7 @@ They can be set either when calling [CMake](https://blogs.msdn.microsoft.com/vcb
 ***
 
 ## <a name="usage"></a> Use Super4PCS library in your own application
-**Since release v.1.1.2**, Super4PCS provides a CMake package, generated during the installation process.
+**From release v.1.1.2**, Super4PCS provides a CMake package, generated during the installation process.
 To use it in your own application, add the following lines to your project file:
 ```cmake
 project(Super4PCS-externalAppTest)
